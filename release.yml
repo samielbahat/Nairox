@@ -1,0 +1,85 @@
+name: Build and release Nairox
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [VERSION]
+permissions:
+  contents: read
+concurrency:
+  group: nairox-release
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install the cross compiler and Windows packaging tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y nsis
+          python3 -m venv .venv
+          .venv/bin/pip install ziglang==0.13.0
+      - name: Test and package Windows x64
+        run: |
+          export ZIG="$(.venv/bin/python -c 'import ziglang, pathlib; print(pathlib.Path(ziglang.__file__).parent / "zig")')"
+          .venv/bin/python packaging/build_release.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: dist/*
+          if-no-files-found: error
+  verify:
+    needs: package
+    runs-on: windows-2025
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+      - name: Smoke test installation and local reader
+        shell: pwsh
+        run: |
+          $setup = Start-Process -FilePath .\Nairox-Setup-x64.exe -ArgumentList '/S' -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw 'Setup failed' }
+          $app = Join-Path $env:LOCALAPPDATA 'Programs\Nairox'
+          if (!(Test-Path "$app\Nairox.exe")) { throw 'Missing launcher' }
+          Set-Location $app
+          & .\runtime\python.exe -B -c "import run,translation,sqlite3; assert run.current()['snapshot']"
+          if ($LASTEXITCODE -ne 0) { throw 'Embedded runtime check failed' }
+          $reader = Start-Process .\runtime\python.exe -ArgumentList '-B run.py --offline --no-browser' -PassThru
+          try {
+            Start-Sleep -Seconds 3
+            $response = Invoke-RestMethod http://127.0.0.1:8622/feed
+            if (!$response.snapshot -or !$response.news.Count) { throw 'Offline feed check failed' }
+          } finally {
+            if (!$reader.HasExited) { Stop-Process -Id $reader.Id }
+          }
+          Set-Location $env:RUNNER_TEMP
+          Start-Process -FilePath "$app\Uninstall.exe" -ArgumentList '/S' -Wait
+          if (Test-Path "$app\Nairox.exe") { throw 'Uninstall failed' }
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+          path: dist
+      - name: Verify checksums and publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          version=$(cat VERSION)
+          gh release create "v$version" dist/Nairox-Setup-x64.exe dist/Nairox-Portable-x64.zip dist/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "Nairox $version" --notes-file docs/release.md

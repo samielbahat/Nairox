@@ -1,0 +1,47 @@
+<!doctype html><html dir="ltr" lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><title>Nairox • Security desk</title><link rel="icon" href="data:,">
+<style>
+__theme.css__
+__style.css__
+__v2.css__
+__translation.css__
+</style>
+<header><div class="bar"><div class="brand" dir="ltr"><svg viewBox="0 0 40 40"><path fill="currentColor" d="M2 32V11l7-5 22 19V7l7-4v25l-7 6L9 15v13z"/><path fill="#20a9b2" d="M2 37l7-4V20l-7 4zM31 20V10l-7 4z"/></svg>NAIROX</div>
+<nav id="tabs"></nav><div class="actions" id="barActions"></div></div></header>
+<div id="flash"></div>
+<main>
+<div class="intro"><div class="line"><h1 id="heading"></h1><button id="status" data-do="sources"></button></div><div id="filters">
+<button data-do="brief" class="primary" id="brief"></button>
+<button id="arabic" data-do="arabic" hidden></button>
+<label id="finder"><i data-icon="search"></i><input type="search" id="search"><kbd>/</kbd></label>
+<label id="period"><i data-icon="calendar"></i><select id="range"></select><i data-icon="down"></i></label></div></div>
+<div id="notice" hidden></div>
+<div id="layout">
+<div id="visuals">
+<section id="world">
+<div class="head"><h2 id="mapTitle"></h2><div id="layers"></div><button id="full" class="square" data-do="expand"></button></div>
+<div id="ocean">
+<canvas id="atlas"></canvas>
+<svg id="map" viewBox="0 0 1000 450" role="group"><g id="points"></g></svg>
+<div class="zoom" id="zoom"></div><div id="tip" hidden></div><div id="mapStat"></div>
+</div>
+<div id="timeline"></div>
+<div id="legend"></div>
+</section>
+<div class="bottom">
+<section id="latest"><div class="head"><h2 id="miniTitle"></h2><button data-page="cves" id="seeAll" class="more"></button></div><div id="mini"></div></section>
+<section id="stats"><div class="head"><h2 id="distTitle"></h2></div><div id="graph"></div></section>
+</div></div>
+<section id="feed"><div class="head"><h2 id="feedTitle"></h2><span class="count" id="count"></span><button id="sort" data-do="sort" class="more"></button></div><div id="chips"></div><div id="list"></div></section>
+</div>
+<div id="extra" hidden></div>
+<footer><button data-do="about">NAIROX 2.2 · Watchpost / AGPL-3.0</button><button data-do="sources" id="footerSrc"></button></footer>
+</main>
+<dialog id="modal"><div id="inside"></div></dialog><div id="toast" role="status" hidden></div>
+<script>
+const geography=__geo.json__,initial=__snapshot.json__,logos=__logos.json__,licenses=__licenses__;
+__geo-lib.js__
+__reader.js__
+__map.js__
+__translation.js__
+__extras.js__
+</script></html>

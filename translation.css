@@ -1,0 +1,17 @@
+#txButton{color:var(--dim);font-size:13px;gap:7px;padding:5px 9px;border-radius:8px;white-space:nowrap;border:1px solid var(--line)}
+#txButton.txOn{color:var(--green);background:var(--beam)}
+#txButton b{display:flex;align-items:center;font-size:13px;line-height:1}
+#txButton b span{margin-top:5px;font-size:15px}
+.txOptions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.txOptions label,.txAuto{cursor:pointer;padding:12px 15px;border-radius:9px;border:1px solid var(--line);background:var(--bg);font-size:15px}
+.txOptions label:has(:checked){border-color:var(--green);background:var(--beam);color:var(--green)}
+#txPanel input{accent-color:var(--green);height:16px;width:16px;margin:0}
+.txAuto{margin-top:16px}
+.txNotice{font-size:14px;line-height:1.8;border-inline-start:2px solid var(--green);padding-inline-start:12px}
+.txActions,#txTools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--dim);font-size:13px;margin-top:16px}
+.txActions button:not(.primary),#txTools button,#txSettings{color:var(--green);font-size:14px;padding:5px 0}
+#txTools button:last-child{margin-inline-start:auto}
+#txTools{border-block:1px solid var(--line);padding-block:7px}
+#txMsg:empty{display:none}
+@media(max-width:1320px){#txButton>span{display:none}#txButton{padding:6px}}
+@media(max-width:360px){.actions{gap:0}.bar{gap:3px}.brand{gap:3px}}

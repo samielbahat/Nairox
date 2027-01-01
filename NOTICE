@@ -1,0 +1,35 @@
+Watchpost
+Copyright 2026 Soteria Solutions LLC.
+
+This product is licensed under the GNU Affero General Public License, version 3
+(see LICENSE). The license does not grant permission to use the names or marks
+of Soteria Solutions LLC. Phrourios Security is a trade name of Soteria
+Solutions LLC.
+
+Nairox • Local news edition, 2026-12-31
+Modified from https://github.com/Phrourios/Watchpost at e2e4746a4df0097888b3c8134c729415cc6cca60
+collector.py derives its RSS/Atom parser from tools/collect_rss.py. web/theme.css
+retains the original theme tokens. The application shell, map interaction, news
+filters, storage, and reader are a separate implementation. AGPL-3.0. No warranty.
+No affiliation with the upstream authors. Complete application source is in this folder.
+Map data adapted from Natural Earth 1:110m (public domain). Boundaries are illustrative.
+Snapshot news summaries are original Arabic and English paraphrases. Each entry links to the
+source report. CVE data from the CVE Program and CISA KEV. CVE is a trademark
+of The MITRE Corporation. See https://www.cve.org/Legal/TermsOfUse .
+This product uses data from the NVD API but is not endorsed or certified by the NVD.
+
+Nairox 2.0 (December 31, 2026) extends the local reader with event-time maps,
+statistics, a rule-based briefing, local interests, a glossary and optional delivery.
+Geographic projections via d3-geo, d3-array and internmap. See GEO-LICENSE.
+Selected brand glyphs from Simple Icons (CC0, https://simpleicons.org); trademarks
+belong to their owners. Names and icons identify subjects of reporting, not sponsors.
+Windows x64 build includes Python 3.14.11 under runtime/LICENSE.txt.
+
+Nairox 2.1 (December 31, 2026) adds optional on-demand and automatic news
+translation, device preferences, an extended glossary and bilingual samples.
+Online translations use MyMemory by Translated, https://mymemory.translated.net/
+
+Nairox 2.2.0 (December 31, 2026) adds an English-first interface, separate
+public edition settings, a Windows user installer and release build scripts.
+The app includes optional translations of public excerpts and preserves their
+original source links. See the README for network and storage details.
